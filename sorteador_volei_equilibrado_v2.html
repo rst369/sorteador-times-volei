@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Sorteador de Times de Vôlei</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Meta tags específicas para iOS -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <style>
+        /* Reset compatível com iOS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: 100%;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #1a2980, #26d0ce);
+            color: #333;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+            padding-top: env(safe-area-inset-top);
+        }
+        
+        h1 {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            padding: 0 10px;
+        }
+        
+        .subtitle {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 15px;
+            line-height: 1.5;
+        }
+        
+        .special-note {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 0.95rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .special-note strong {
+            color: #FFD166;
+        }
+        
+        .number-examples {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .number-example {
+            background-color: rgba(255, 255, 255, 0.3);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        .number-1 { color: #FF6B6B; }
+        .number-2 { color: #4ECDC4; }
+        .number-3 { color: #FFD166; }
+        
+        .app-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .input-section, .output-section {
+            flex: 1;
+            min-width: 300px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+        
+        .section-title {
+            font-size: clamp(1.3rem, 4vw, 1.6rem);
+            color: #1a2980;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #26d0ce;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: #26d0ce;
+            font-size: 1.2em;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #1a2980;
+            font-size: 1.1rem;
+        }
+        
+        #playerInput {
+            width: 100%;
+            min-height: 140px;
+            padding: 18px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-size: 1rem;
+            resize: vertical;
+            margin-bottom: 10px;
+            background-color: white;
+            -webkit-appearance: none;
+            appearance: none;
+            font-family: inherit;
+            line-height: 1.5;
+        }
+        
+        #playerInput:focus {
+            outline: none;
+            border-color: #26d0ce;
+            box-shadow: 0 0 0 3px rgba(38, 208, 206, 0.2);
+        }
+        
+        .input-hint {
+            font-size: 0.95rem;
+            color: #666;
+            margin-top: 8px;
+            font-style: italic;
+            line-height: 1.4;
+        }
+        
+        .special-hint {
+            color: #1a2980;
+            font-weight: 600;
+        }
+        
+        .config-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .config-item {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        select {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            background-color: white;
+            -webkit-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a2980' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 16px;
+            padding-right: 45px;
+            font-family: inherit;
+        }
+        
+        select:focus {
+            outline: none;
+            border-color: #26d0ce;
+            box-shadow: 0 0 0 3px rgba(38, 208, 206, 0.2);
+        }
+        
+        .balance-option {
+            margin-top: 10px;
+            padding: 12px;
+            background-color: #f0f8ff;
+            border-radius: 8px;
+            border-left: 4px solid #26d0ce;
+        }
+        
+        .balance-option label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: normal;
+            margin-bottom: 0;
+        }
+        
+        .balance-option input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        
+        button {
+            padding: 18px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex: 1;
+            min-height: 60px;
+            -webkit-touch-callout: none;
+            user-select: none;
+        }
+        
+        button:active {
+            transform: scale(0.98);
+        }
+        
+        #sortButton {
+            background-color: #1a2980;
+            color: white;
+            flex: 2;
+        }
+        
+        #sortButton:hover, #sortButton:active {
+            background-color: #0e1a5a;
+        }
+        
+        #clearButton {
+            background-color: #f8f9fa;
+            color: #333;
+            border: 2px solid #ddd;
+            flex: 1;
+        }
+        
+        #clearButton:hover, #clearButton:active {
+            background-color: #e9ecef;
+        }
+        
+        .players-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .player-tag {
+            background-color: #e9f7fe;
+            color: #1a2980;
+            padding: 12px 20px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            border: 1px solid #b3e5fc;
+            font-size: 1rem;
+            min-height: 44px;
+        }
+        
+        .player-tag.number-1 {
+            background-color: #ffeaea;
+            color: #d63031;
+            border: 1px solid #ffb8b8;
+        }
+        
+        .player-tag.number-2 {
+            background-color: #e8f8f7;
+            color: #00a896;
+            border: 1px solid #b2e4e0;
+        }
+        
+        .player-tag.number-3 {
+            background-color: #fff8e1;
+            color: #f39c12;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .player-tag i {
+            color: #26d0ce;
+        }
+        
+        .player-tag.number-1 i {
+            color: #FF6B6B;
+        }
+        
+        .player-tag.number-2 i {
+            color: #4ECDC4;
+        }
+        
+        .player-tag.number-3 i {
+            color: #FFD166;
+        }
+        
+        .player-number-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            background-color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-left: 5px;
+        }
+        
+        .teams-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .team {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .team-header {
+            background-color: #1a2980;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .team-players {
+            padding: 20px;
+            list-style-type: none;
+        }
+        
+        .team-player {
+            padding: 16px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+        }
+        
+        .team-player:last-child {
+            border-bottom: none;
+        }
+        
+        .team-player.player-number-1 {
+            color: #d63031;
+        }
+        
+        .team-player.player-number-2 {
+            color: #00a896;
+        }
+        
+        .team-player.player-number-3 {
+            color: #f39c12;
+        }
+        
+        .team-player .player-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background-color: #e9f7fe;
+            color: #1a2980;
+            border-radius: 50%;
+            font-weight: 600;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        
+        .team-player.player-number-1 .player-number {
+            background-color: #ffeaea;
+            color: #d63031;
+        }
+        
+        .team-player.player-number-2 .player-number {
+            background-color: #e8f8f7;
+            color: #00a896;
+        }
+        
+        .team-player.player-number-3 .player-number {
+            background-color: #fff8e1;
+            color: #f39c12;
+        }
+        
+        .number-indicator {
+            font-weight: bold;
+            margin-left: 5px;
+            font-size: 1em;
+        }
+        
+        .empty-team {
+            padding: 40px 20px;
+            text-align: center;
+            color: #999;
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+        
+        .results-info {
+            background-color: #e9f7fe;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .team-balance-info {
+            background-color: #e8f8f7;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 1rem;
+            color: #00a896;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 5px;
+        }
+        
+        .number-distribution-info {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+            font-size: 1rem;
+            color: #1a2980;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .number-distribution-info i {
+            font-size: 1.2rem;
+            color: #26d0ce;
+        }
+        
+        .timestamp {
+            font-size: 0.95rem;
+            color: #666;
+            flex-shrink: 0;
+        }
+        
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.95rem;
+            opacity: 0.9;
+            line-height: 1.5;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        
+        /* Melhorias específicas para telas pequenas (iPhone) */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .app-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .input-section, .output-section {
+                width: 100%;
+                min-width: unset;
+                padding: 20px;
+            }
+            
+            .config-group {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 15px;
+            }
+            
+            .config-item {
+                min-width: 100%;
+            }
+            
+            select {
+                padding: 18px 20px;
+                font-size: 1.1rem;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+                min-height: 64px;
+                font-size: 1.2rem;
+            }
+            
+            .teams-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .results-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            #playerInput {
+                font-size: 1.1rem;
+                min-height: 160px;
+            }
+        }
+        
+        /* iPhone SE e telas muito pequenas */
+        @media (max-width: 375px) {
+            .container {
+                padding: 12px;
+            }
+            
+            .input-section, .output-section {
+                padding: 18px;
+            }
+            
+            .section-title {
+                font-size: 1.4rem;
+            }
+            
+            button {
+                padding: 16px;
+                font-size: 1.1rem;
+            }
+            
+            .player-tag {
+                padding: 10px 16px;
+                font-size: 0.95rem;
+            }
+        }
+        
+        /* iPad */
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .app-container {
+                flex-direction: row;
+            }
+            
+            .input-section, .output-section {
+                min-width: calc(50% - 15px);
+            }
+            
+            .teams-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        /* Safari específico - ajustes */
+        @supports (-webkit-touch-callout: none) {
+            body {
+                min-height: -webkit-fill-available;
+            }
+            
+            .input-section, .output-section {
+                background-color: rgba(255, 255, 255, 0.98);
+            }
+            
+            #playerInput, select, button {
+                border-radius: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-volleyball-ball"></i> Sorteador de Times de Vôlei</h1>
+            <p class="subtitle">Digite os nomes dos jogadores, escolha a quantidade de times e clique em "Sortear Times". O sorteio pode ser refeito quantas vezes quiser mantendo os nomes inseridos.</p>
+            <div class="special-note">
+                <p><strong>Dica:</strong> Adicione um número (1, 2 ou 3) no final do nome para controlar a distribuição (ex: "João 1", "Maria 2", "Pedro 3"). <strong>Jogadores com o mesmo número serão colocados em times diferentes.</strong></p>
+                <div class="number-examples">
+                    <div class="number-example number-1">Número 1 - Vermelho</div>
+                    <div class="number-example number-2">Número 2 - Verde</div>
+                    <div class="number-example number-3">Número 3 - Amarelo</div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="app-container">
+            <section class="input-section">
+                <h2 class="section-title"><i class="fas fa-users"></i> Jogadores</h2>
+                
+                <div class="input-group">
+                    <label for="playerInput">Adicione os nomes dos jogadores:</label>
+                    <textarea id="playerInput" placeholder="Digite um nome por linha ou separe por vírgulas:
+Exemplo: 
+João 1, Maria 2, Pedro 3
+Ana 1, Carlos 2
+Fernanda, Ricardo 3, Juliana 1
+
+Jogadores com o mesmo número serão colocados em times diferentes."></textarea>
+                    <p class="input-hint">Os nomes serão mantidos mesmo após sortear novos times.</p>
+                    <p class="input-hint special-hint">Jogadores com números (1, 2 ou 3) serão distribuídos em times diferentes.</p>
+                </div>
+                
+                <div class="config-group">
+                    <div class="config-item">
+                        <label for="teamCount">Quantidade de times:</label>
+                        <select id="teamCount">
+                            <option value="2">2 times</option>
+                            <option value="3">3 times</option>
+                            <option value="4" selected>4 times</option>
+                            <option value="5">5 times</option>
+                            <option value="6">6 times</option>
+                        </select>
+                    </div>
+                    
+                    <div class="config-item">
+                        <label for="playersPerTeam">Jogadores por time:</label>
+                        <select id="playersPerTeam">
+                            <option value="0">Automático (divide igualmente)</option>
+                            <option value="6">6 jogadores (time completo)</option>
+                            <option value="4">4 jogadores</option>
+                            <option value="3">3 jogadores</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="balance-option">
+                    <label>
+                        <input type="checkbox" id="forceEqualTeams" checked>
+                        Forçar times com tamanhos iguais (ou o mais próximo possível)
+                    </label>
+                </div>
+                
+                <div class="players-list" id="playersList">
+                    <!-- Lista de jogadores será exibida aqui -->
+                </div>
+                
+                <div class="buttons">
+                    <button id="sortButton">
+                        <i class="fas fa-random"></i> Sortear Times
+                    </button>
+                    <button id="clearButton">
+                        <i class="fas fa-trash-alt"></i> Limpar Tudo
+                    </button>
+                </div>
+            </section>
+            
+            <section class="output-section">
+                <h2 class="section-title"><i class="fas fa-list-ol"></i> Times Sorteados</h2>
+                
+                <div class="results-info">
+                    <div>
+                        <span id="resultsSummary">Adicione jogadores e clique em "Sortear Times" para ver os resultados aqui.</span>
+                    </div>
+                    <div class="timestamp" id="timestamp"></div>
+                </div>
+                
+                <div id="numberDistributionInfo" class="number-distribution-info" style="display: none;">
+                    <i class="fas fa-sitemap"></i>
+                    <span id="numberDistributionText"></span>
+                </div>
+                
+                <div class="teams-container" id="teamsContainer">
+                    <!-- Times serão exibidos aqui -->
+                    <div class="empty-team">
+                        <p>Os times sorteados aparecerão aqui.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>Sorteador de Times de Vôlei &copy; 2023 - Compatível com iPhone, iPad e Android</p>
+            <p>Jogadores com o mesmo número (1, 2 ou 3) são colocados em times diferentes.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Elementos DOM
+        const playerInput = document.getElementById('playerInput');
+        const teamCountSelect = document.getElementById('teamCount');
+        const playersPerTeamSelect = document.getElementById('playersPerTeam');
+        const forceEqualTeamsCheckbox = document.getElementById('forceEqualTeams');
+        const sortButton = document.getElementById('sortButton');
+        const clearButton = document.getElementById('clearButton');
+        const playersList = document.getElementById('playersList');
+        const teamsContainer = document.getElementById('teamsContainer');
+        const resultsSummary = document.getElementById('resultsSummary');
+        const timestamp = document.getElementById('timestamp');
+        const numberDistributionInfo = document.getElementById('numberDistributionInfo');
+        const numberDistributionText = document.getElementById('numberDistributionText');
+        
+        // Armazenamento dos jogadores
+        let players = [];
+        let numberedPlayers = { 1: [], 2: [], 3: [] };
+        let regularPlayers = [];
+        
+        // Cores para os times
+        const teamColors = [
+            '#1a2980', '#26d0ce', '#FF6B6B', '#4ECDC4', 
+            '#FFD166', '#06D6A0', '#118AB2', '#EF476F'
+        ];
+        
+        // Variável para controlar se já está processando um sorteio
+        let isSorting = false;
+        
+        // Inicialização
+        function init() {
+            // Carregar jogadores do localStorage se existirem
+            try {
+                const savedPlayers = localStorage.getItem('volleyballPlayers');
+                if (savedPlayers) {
+                    players = JSON.parse(savedPlayers);
+                    classifyPlayers();
+                    updatePlayersList();
+                    playerInput.value = players.join(', ');
+                }
+            } catch (e) {
+                console.log("Erro ao carregar dados salvos:", e);
+            }
+            
+            // Adicionar eventos otimizados para toque
+            playerInput.addEventListener('input', debounce(processPlayerInput, 300));
+            sortButton.addEventListener('click', handleSortClick);
+            clearButton.addEventListener('click', handleClearClick);
+            
+            // Adicionar eventos de toque para melhor feedback
+            sortButton.addEventListener('touchstart', function() {
+                this.style.opacity = '0.8';
+            });
+            sortButton.addEventListener('touchend', function() {
+                this.style.opacity = '1';
+            });
+            
+            clearButton.addEventListener('touchstart', function() {
+                this.style.opacity = '0.8';
+            });
+            clearButton.addEventListener('touchend', function() {
+                this.style.opacity = '1';
+            });
+            
+            // Sortear times automaticamente se já houver jogadores
+            if (players.length > 0) {
+                setTimeout(() => {
+                    sortTeams();
+                }, 100);
+            }
+            
+            // Prevenir comportamento padrão do Safari para toque prolongado
+            document.addEventListener('touchstart', function(e) {
+                if (e.touches.length > 1) {
+                    e.preventDefault();
+                }
+            }, { passive: false });
+            
+            // Remover o evento de resize que estava causando o problema
+            // O scroll no iOS não deve disparar um novo sorteio
+        }
+        
+        // Classificar jogadores em regulares e numerados
+        function classifyPlayers() {
+            // Reiniciar as listas
+            numberedPlayers = { 1: [], 2: [], 3: [] };
+            regularPlayers = [];
+            
+            players.forEach(player => {
+                // Verificar se o jogador tem um número no final (1, 2 ou 3)
+                const match = player.match(/\s*([123])\s*$/);
+                if (match) {
+                    const number = parseInt(match[1]);
+                    const nameWithoutNumber = player.replace(/\s*[123]\s*$/, '').trim();
+                    numberedPlayers[number].push({
+                        name: nameWithoutNumber,
+                        number: number,
+                        fullName: player
+                    });
+                } else {
+                    regularPlayers.push({
+                        name: player,
+                        number: 0,
+                        fullName: player
+                    });
+                }
+            });
+        }
+        
+        // Debounce para processamento de entrada
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+        
+        // Processar entrada de jogadores
+        function processPlayerInput() {
+            const input = playerInput.value.trim();
+            
+            if (!input) {
+                players = [];
+                classifyPlayers();
+                updatePlayersList();
+                try {
+                    localStorage.removeItem('volleyballPlayers');
+                } catch (e) {
+                    console.log("Erro ao limpar localStorage:", e);
+                }
+                return;
+            }
+            
+            // Separar por vírgulas ou quebras de linha
+            const newPlayers = input.split(/[\n,]/)
+                .map(name => name.trim())
+                .filter(name => name.length > 0);
+            
+            // Remover duplicados, mantendo a primeira ocorrência
+            const uniquePlayers = [];
+            const seen = new Set();
+            
+            for (const player of newPlayers) {
+                // Normalizar o formato (remover espaços extras do número)
+                const normalizedPlayer = player.replace(/\s*([123])\s*$/, ' $1').trim();
+                if (!seen.has(normalizedPlayer)) {
+                    seen.add(normalizedPlayer);
+                    uniquePlayers.push(normalizedPlayer);
+                }
+            }
+            
+            players = uniquePlayers;
+            classifyPlayers();
+            updatePlayersList();
+            
+            // Salvar no localStorage
+            try {
+                localStorage.setItem('volleyballPlayers', JSON.stringify(players));
+            } catch (e) {
+                console.log("Erro ao salvar no localStorage:", e);
+                try {
+                    sessionStorage.setItem('volleyballPlayers', JSON.stringify(players));
+                } catch (e2) {
+                    console.log("Erro ao salvar no sessionStorage:", e2);
+                }
+            }
+        }
+        
+        // Atualizar a lista de jogadores exibida
+        function updatePlayersList() {
+            playersList.innerHTML = '';
+            
+            if (players.length === 0) {
+                playersList.innerHTML = '<p class="input-hint">Nenhum jogador adicionado ainda.</p>';
+                return;
+            }
+            
+            // Mostrar jogadores numerados primeiro, agrupados por número
+            [1, 2, 3].forEach(number => {
+                if (numberedPlayers[number].length > 0) {
+                    numberedPlayers[number].forEach(playerData => {
+                        const playerTag = document.createElement('div');
+                        playerTag.className = `player-tag number-${number}`;
+                        playerTag.innerHTML = `
+                            <i class="fas fa-user"></i> 
+                            ${playerData.name}
+                            <span class="player-number-badge number-${number}">${number}</span>
+                        `;
+                        playerTag.setAttribute('role', 'listitem');
+                        playerTag.title = `Jogador com número ${number} (será colocado em time diferente de outros com número ${number})`;
+                        playersList.appendChild(playerTag);
+                    });
+                }
+            });
+            
+            // Mostrar jogadores regulares
+            regularPlayers.forEach(playerData => {
+                const playerTag = document.createElement('div');
+                playerTag.className = 'player-tag';
+                playerTag.innerHTML = `<i class="fas fa-user"></i> ${playerData.name}`;
+                playerTag.setAttribute('role', 'listitem');
+                playersList.appendChild(playerTag);
+            });
+            
+            // Acessibilidade
+            playersList.setAttribute('role', 'list');
+            playersList.setAttribute('aria-label', 'Lista de jogadores');
+        }
+        
+        // Manipulador de clique no botão de sortear
+        function handleSortClick() {
+            if (isSorting) return; // Previne múltiplos cliques rápidos
+            
+            if ('vibrate' in navigator) {
+                navigator.vibrate(50);
+            }
+            
+            sortTeams();
+        }
+        
+        // Manipulador de clique no botão de limpar
+        function handleClearClick() {
+            if ('vibrate' in navigator) {
+                navigator.vibrate(50);
+            }
+            
+            clearAll();
+        }
+        
+        // Função principal para sortear times
+        function sortTeams() {
+            if (isSorting) return;
+            
+            if (players.length === 0) {
+                showAlert('Por favor, adicione pelo menos um jogador antes de sortear os times.');
+                return;
+            }
+            
+            isSorting = true;
+            
+            try {
+                const teamCount = parseInt(teamCountSelect.value);
+                const playersPerTeamSetting = parseInt(playersPerTeamSelect.value);
+                const forceEqualTeams = forceEqualTeamsCheckbox.checked;
+                
+                // Calcular tamanho alvo para cada time
+                let targetPlayersPerTeam;
+                if (playersPerTeamSetting === 0) {
+                    // Modo automático - calcular divisão igualitária
+                    targetPlayersPerTeam = Math.floor(players.length / teamCount);
+                    if (targetPlayersPerTeam < 1) targetPlayersPerTeam = 1;
+                } else {
+                    targetPlayersPerTeam = playersPerTeamSetting;
+                }
+                
+                // Criar times
+                const teams = Array.from({ length: teamCount }, () => []);
+                
+                // Primeiro distribuir jogadores numerados, garantindo que jogadores com o mesmo número vão para times diferentes
+                distributeNumberedPlayers(teams, teamCount, forceEqualTeams, targetPlayersPerTeam);
+                
+                // Depois distribuir jogadores regulares de forma balanceada
+                distributeRegularPlayers(teams, teamCount, forceEqualTeams, targetPlayersPerTeam, playersPerTeamSetting);
+                
+                // Se estamos forçando times iguais, rebalancear se necessário
+                if (forceEqualTeams) {
+                    rebalanceTeams(teams, teamCount, targetPlayersPerTeam, playersPerTeamSetting);
+                }
+                
+                // Exibir times
+                displayTeams(teams, targetPlayersPerTeam);
+                
+                // Atualizar resumo
+                updateResultsSummary(teams, targetPlayersPerTeam);
+                
+                // Atualizar informação de distribuição de números
+                updateNumberDistributionInfo(teams);
+                
+                // Atualizar timestamp
+                updateTimestamp();
+                
+                // Rolar suavemente para os resultados em dispositivos móveis (apenas se não estiver no topo)
+                if (window.innerWidth <= 768 && window.scrollY > 100) {
+                    setTimeout(() => {
+                        document.querySelector('.output-section').scrollIntoView({ 
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }, 300);
+                }
+            } catch (error) {
+                console.error('Erro durante o sorteio:', error);
+                showAlert('Ocorreu um erro durante o sorteio. Por favor, tente novamente.');
+            } finally {
+                isSorting = false;
+            }
+        }
+        
+        // Distribuir jogadores numerados garantindo que jogadores com o mesmo número vão para times diferentes
+        function distributeNumberedPlayers(teams, teamCount, forceEqualTeams, targetPlayersPerTeam) {
+            // Para cada número (1, 2, 3)
+            [1, 2, 3].forEach(number => {
+                const playersWithThisNumber = [...numberedPlayers[number]];
+                
+                // Embaralhar os jogadores deste número
+                for (let i = playersWithThisNumber.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [playersWithThisNumber[i], playersWithThisNumber[j]] = [playersWithThisNumber[j], playersWithThisNumber[i]];
+                }
+                
+                // Distribuir os jogadores deste número em times diferentes
+                for (let i = 0; i < playersWithThisNumber.length; i++) {
+                    // Encontrar o melhor time para este jogador
+                    let bestTeamIndex = findBestTeamForPlayer(teams, teamCount, playersWithThisNumber[i], forceEqualTeams, targetPlayersPerTeam);
+                    
+                    // Adicionar o jogador ao time escolhido
+                    teams[bestTeamIndex].push(playersWithThisNumber[i]);
+                }
+            });
+        }
+        
+        // Encontrar o melhor time para um jogador
+        function findBestTeamForPlayer(teams, teamCount, player, forceEqualTeams, targetPlayersPerTeam) {
+            let bestTeamIndex = 0;
+            let bestScore = -Infinity;
+            
+            for (let i = 0; i < teamCount; i++) {
+                let score = 0;
+                
+                // Penalizar times que já têm jogador com o mesmo número
+                const sameNumberCount = teams[i].filter(p => p.number === player.number).length;
+                score -= sameNumberCount * 100; // Penalidade alta para mesmo número
+                
+                // Se forçando times iguais, penalizar times maiores
+                if (forceEqualTeams) {
+                    const sizeDifference = teams[i].length - targetPlayersPerTeam;
+                    if (sizeDifference > 0) {
+                        score -= sizeDifference * 50; // Penalidade para times muito grandes
+                    } else if (sizeDifference < 0) {
+                        score -= sizeDifference * -30; // Bônus para times menores
+                    }
+                } else {
+                    // Sem forçar igualdade, preferir times menores
+                    score -= teams[i].length * 10;
+                }
+                
+                // Se o time já atingiu o limite, penalizar fortemente
+                if (targetPlayersPerTeam > 0 && teams[i].length >= targetPlayersPerTeam) {
+                    score -= 1000;
+                }
+                
+                // Escolher o time com maior score
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestTeamIndex = i;
+                }
+            }
+            
+            return bestTeamIndex;
+        }
+        
+        // Distribuir jogadores regulares de forma balanceada
+        function distributeRegularPlayers(teams, teamCount, forceEqualTeams, targetPlayersPerTeam, playersPerTeamSetting) {
+            // Embaralhar jogadores regulares
+            const shuffledRegularPlayers = [...regularPlayers];
+            for (let i = shuffledRegularPlayers.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffledRegularPlayers[i], shuffledRegularPlayers[j]] = [shuffledRegularPlayers[j], shuffledRegularPlayers[i]];
+            }
+            
+            // Distribuir jogadores regulares
+            for (let i = 0; i < shuffledRegularPlayers.length; i++) {
+                const bestTeamIndex = findBestTeamForPlayer(teams, teamCount, shuffledRegularPlayers[i], forceEqualTeams, targetPlayersPerTeam);
+                teams[bestTeamIndex].push(shuffledRegularPlayers[i]);
+            }
+        }
+        
+        // Rebalancear times para garantir tamanhos mais iguais
+        function rebalanceTeams(teams, teamCount, targetPlayersPerTeam, playersPerTeamSetting) {
+            // Calcular tamanhos atuais
+            const teamSizes = teams.map(team => team.length);
+            const minSize = Math.min(...teamSizes);
+            const maxSize = Math.max(...teamSizes);
+            
+            // Se a diferença for maior que 1, tentar rebalancear
+            if (maxSize - minSize > 1) {
+                // Tentar mover jogadores de times grandes para times pequenos
+                for (let i = 0; i < 10; i++) { // Limitar tentativas
+                    let moved = false;
+                    
+                    // Encontrar times grandes e pequenos
+                    const largeTeamIndex = teamSizes.indexOf(maxSize);
+                    const smallTeamIndex = teamSizes.indexOf(minSize);
+                    
+                    // Tentar mover um jogador do time grande para o time pequeno
+                    if (largeTeamIndex !== -1 && smallTeamIndex !== -1 && teams[largeTeamIndex].length > 0) {
+                        // Encontrar um jogador que não viole as regras de número
+                        for (let j = 0; j < teams[largeTeamIndex].length; j++) {
+                            const player = teams[largeTeamIndex][j];
+                            
+                            // Verificar se o jogador pode ser movido sem violar regras
+                            if (canMovePlayer(player, teams[largeTeamIndex], teams[smallTeamIndex])) {
+                                // Mover o jogador
+                                teams[smallTeamIndex].push(player);
+                                teams[largeTeamIndex].splice(j, 1);
+                                
+                                // Atualizar tamanhos
+                                teamSizes[largeTeamIndex]--;
+                                teamSizes[smallTeamIndex]++;
+                                
+                                moved = true;
+                                break;
+                            }
+                        }
+                    }
+                    
+                    // Se não moveu ninguém, sair do loop
+                    if (!moved) break;
+                    
+                    // Recalcular min e max
+                    const newMinSize = Math.min(...teamSizes);
+                    const newMaxSize = Math.max(...teamSizes);
+                    
+                    // Se já está balanceado o suficiente, sair
+                    if (newMaxSize - newMinSize <= 1) break;
+                }
+            }
+        }
+        
+        // Verificar se um jogador pode ser movido sem violar regras
+        function canMovePlayer(player, fromTeam, toTeam) {
+            // Se o jogador tem número, verificar se já tem jogador com mesmo número no time destino
+            if (player.number > 0) {
+                const sameNumberInDest = toTeam.filter(p => p.number === player.number).length;
+                if (sameNumberInDest > 0) {
+                    return false; // Não pode mover, já tem jogador com mesmo número
+                }
+            }
+            return true;
+        }
+        
+        // Exibir times na tela
+        function displayTeams(teams, targetPlayersPerTeam) {
+            teamsContainer.innerHTML = '';
+            
+            // Calcular estatísticas de balanceamento
+            const teamSizes = teams.map(team => team.length);
+            const minSize = Math.min(...teamSizes);
+            const maxSize = Math.max(...teamSizes);
+            const isBalanced = (maxSize - minSize) <= 1;
+            
+            teams.forEach((team, index) => {
+                const teamElement = document.createElement('div');
+                teamElement.className = 'team';
+                teamElement.setAttribute('role', 'listitem');
+                
+                // Contar jogadores por número neste time
+                const numberCounts = { 1: 0, 2: 0, 3: 0 };
+                team.forEach(player => {
+                    if (player.number > 0) {
+                        numberCounts[player.number]++;
+                    }
+                });
+                
+                // Criar string com contagem de números
+                let numberInfo = '';
+                [1, 2, 3].forEach(num => {
+                    if (numberCounts[num] > 0) {
+                        numberInfo += `<span class="number-${num}" style="margin: 0 5px;">${numberCounts[num]} nº${num}</span>`;
+                    }
+                });
+                
+                teamElement.setAttribute('aria-label', `Time ${index + 1} com ${team.length} jogadores`);
+                
+                const teamColor = teamColors[index % teamColors.length];
+                
+                // Adicionar indicador de balanceamento
+                const balanceIndicator = isBalanced ? 
+                    `<div class="team-balance-info"><i class="fas fa-balance-scale"></i> Balanceado</div>` :
+                    `<div class="team-balance-info" style="background-color: #ffeaea; color: #d63031;"><i class="fas fa-exclamation-triangle"></i> Desbalanceado</div>`;
+                
+                teamElement.innerHTML = `
+                    <div class="team-header" style="background-color: ${teamColor}">
+                        Time ${index + 1} (${team.length} jogador${team.length !== 1 ? 'es' : ''})
+                        ${numberInfo ? `<div style="font-size: 0.9rem; margin-top: 5px;">${numberInfo}</div>` : ''}
+                        ${balanceIndicator}
+                    </div>
+                    <ul class="team-players" role="list">
+                        ${team.length > 0 
+                            ? team.map((player, playerIndex) => `
+                                <li class="team-player ${player.number > 0 ? `player-number-${player.number}` : ''}" role="listitem">
+                                    <span class="player-number">${playerIndex + 1}</span>
+                                    <span>${player.name}</span>
+                                    ${player.number > 0 ? `<span class="number-indicator number-${player.number}">${player.number}</span>` : ''}
+                                </li>
+                              `).join('')
+                            : '<div class="empty-team" aria-live="polite">Sem jogadores neste time</div>'
+                        }
+                    </ul>
+                `;
+                
+                teamsContainer.appendChild(teamElement);
+            });
+            
+            // Adicionar informação sobre balanceamento geral
+            if (!isBalanced && forceEqualTeamsCheckbox.checked) {
+                const balanceNote = document.createElement('div');
+                balanceNote.className = 'number-distribution-info';
+                balanceNote.style.backgroundColor = '#ffeaea';
+                balanceNote.style.color = '#d63031';
+                balanceNote.innerHTML = `
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Times desbalanceados (${minSize}-${maxSize} jogadores). Tente ajustar as configurações ou desmarque "Forçar times com tamanhos iguais".</span>
+                `;
+                // Remover nota anterior se existir
+                const existingNote = document.querySelector('.number-distribution-info:last-of-type');
+                if (existingNote && existingNote !== numberDistributionInfo) {
+                    existingNote.remove();
+                }
+                teamsContainer.parentNode.insertBefore(balanceNote, teamsContainer.nextSibling);
+            }
+            
+            teamsContainer.setAttribute('role', 'list');
+            teamsContainer.setAttribute('aria-label', 'Times sorteados');
+        }
+        
+        // Atualizar resumo dos resultados
+        function updateResultsSummary(teams, targetPlayersPerTeam) {
+            const totalPlayers = teams.reduce((sum, team) => sum + team.length, 0);
+            const teamCount = teams.length;
+            const numberedCount = numberedPlayers[1].length + numberedPlayers[2].length + numberedPlayers[3].length;
+            
+            // Calcular estatísticas de tamanho
+            const teamSizes = teams.map(team => team.length);
+            const minSize = Math.min(...teamSizes);
+            const maxSize = Math.max(...teamSizes);
+            
+            let summaryText = `${totalPlayers} jogador${totalPlayers !== 1 ? 'es' : ''} em ${teamCount} time${teamCount !== 1 ? 's' : ''}`;
+            
+            if (minSize === maxSize) {
+                summaryText += ` (${minSize} por time)`;
+            } else {
+                summaryText += ` (${minSize}-${maxSize} por time)`;
+            }
+            
+            if (numberedCount > 0) {
+                summaryText += ` - ${numberedCount} com número`;
+            }
+            
+            if (playersPerTeamSelect.value !== '0') {
+                summaryText += ` - Meta: ${targetPlayersPerTeam} por time`;
+            }
+            
+            resultsSummary.textContent = summaryText;
+            resultsSummary.setAttribute('aria-live', 'polite');
+        }
+        
+        // Atualizar informação sobre distribuição de números
+        function updateNumberDistributionInfo(teams) {
+            const numberedCount = numberedPlayers[1].length + numberedPlayers[2].length + numberedPlayers[3].length;
+            
+            if (numberedCount === 0) {
+                numberDistributionInfo.style.display = 'none';
+                return;
+            }
+            
+            // Verificar se a distribuição foi bem sucedida
+            let distributionSuccessful = true;
+            let distributionDetails = [];
+            
+            [1, 2, 3].forEach(number => {
+                if (numberedPlayers[number].length > 0) {
+                    // Verificar se jogadores com este número estão em times diferentes
+                    const teamsWithThisNumber = new Set();
+                    teams.forEach((team, teamIndex) => {
+                        team.forEach(player => {
+                            if (player.number === number) {
+                                teamsWithThisNumber.add(teamIndex);
+                            }
+                        });
+                    });
+                    
+                    const uniqueTeams = teamsWithThisNumber.size;
+                    const totalPlayersWithNumber = numberedPlayers[number].length;
+                    
+                    if (uniqueTeams === Math.min(totalPlayersWithNumber, teams.length)) {
+                        distributionDetails.push(`Nº${number}: OK (${uniqueTeams} times)`);
+                    } else {
+                        distributionDetails.push(`Nº${number}: ${uniqueTeams}/${Math.min(totalPlayersWithNumber, teams.length)} times`);
+                        distributionSuccessful = false;
+                    }
+                }
+            });
+            
+            let distributionText = `${numberedCount} jogador${numberedCount !== 1 ? 'es' : ''} com número${numberedCount !== 1 ? 's' : ''}: ${distributionDetails.join(', ')}`;
+            
+            if (!distributionSuccessful) {
+                distributionText += ' (alguns jogadores com mesmo número podem estar no mesmo time devido à quantidade de times)';
+            }
+            
+            numberDistributionText.textContent = distributionText;
+            numberDistributionInfo.style.display = 'flex';
+            numberDistributionInfo.setAttribute('aria-live', 'polite');
+        }
+        
+        // Atualizar timestamp
+        function updateTimestamp() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('pt-BR', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            const dateString = now.toLocaleDateString('pt-BR');
+            
+            timestamp.textContent = `Último sorteio: ${dateString} às ${timeString}`;
+            timestamp.setAttribute('aria-live', 'polite');
+        }
+        
+        // Mostrar alerta personalizado
+        function showAlert(message) {
+            const alertEl = document.createElement('div');
+            alertEl.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background-color: #FF6B6B;
+                color: white;
+                padding: 16px 24px;
+                border-radius: 12px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 1000;
+                max-width: 90%;
+                text-align: center;
+                font-weight: 600;
+                animation: fadeIn 0.3s ease;
+            `;
+            
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeIn {
+                    from { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+                    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            alertEl.textContent = message;
+            document.body.appendChild(alertEl);
+            
+            setTimeout(() => {
+                alertEl.style.opacity = '0';
+                alertEl.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(alertEl);
+                    document.head.removeChild(style);
+                }, 300);
+            }, 3000);
+        }
+        
+        // Limpar tudo
+        function clearAll() {
+            if (players.length === 0 && playerInput.value.trim() === '') {
+                return;
+            }
+            
+            if (confirm('Tem certeza que deseja remover todos os jogadores e limpar os times?')) {
+                players = [];
+                numberedPlayers = { 1: [], 2: [], 3: [] };
+                regularPlayers = [];
+                playerInput.value = '';
+                updatePlayersList();
+                
+                try {
+                    localStorage.removeItem('volleyballPlayers');
+                } catch (e) {
+                    console.log("Erro ao limpar localStorage:", e);
+                }
+                
+                teamsContainer.innerHTML = '<div class="empty-team"><p>Os times sorteados aparecerão aqui.</p></div>';
+                resultsSummary.textContent = 'Adicione jogadores e clique em "Sortear Times" para ver os resultados aqui.';
+                timestamp.textContent = '';
+                numberDistributionInfo.style.display = 'none';
+                
+                setTimeout(() => {
+                    playerInput.focus();
+                }, 100);
+            }
+        }
+        
+        // Detectar se é dispositivo iOS
+        function isIOS() {
+            return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+        }
+        
+        // Ajustes específicos para iOS após carregamento
+        function applyIOSFixes() {
+            if (isIOS()) {
+                const adjustTextareaHeight = () => {
+                    playerInput.style.height = 'auto';
+                    playerInput.style.height = (playerInput.scrollHeight + 10) + 'px';
+                };
+                
+                playerInput.addEventListener('input', adjustTextareaHeight);
+                
+                const footer = document.querySelector('footer');
+                if (footer) {
+                    footer.style.paddingBottom = 'calc(20px + env(safe-area-inset-bottom))';
+                }
+            }
+        }
+        
+        // Inicializar a aplicação
+        document.addEventListener('DOMContentLoaded', () => {
+            init();
+            setTimeout(applyIOSFixes, 100);
+        });
+        
+        // **CORREÇÃO PRINCIPAL: Remover o evento de resize que estava causando o problema**
+        // O evento de resize não é mais necessário e estava causando sorteios indesejados
+        // durante o scroll no celular
+    </script>
+</body>
+</html>
