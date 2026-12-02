@@ -96,6 +96,146 @@
         .number-1 { color: #FF6B6B; }
         .number-2 { color: #4ECDC4; }
         .number-3 { color: #FFD166; }
+        .number-4 { color: #06D6A0; }
+        .number-5 { color: #118AB2; }
+        .number-6 { color: #EF476F; }
+        
+        /* SEÇÃO DE AGRUPAMENTO NO TOPO (acima do app-container) */
+        .grouping-section {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 20px 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            margin-bottom: 25px;
+        }
+        
+        .grouping-title {
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            color: #1a2980;
+            margin-bottom: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .grouping-title i {
+            color: #26d0ce;
+        }
+        
+        .grouping-options {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .grouping-card {
+            flex: 1;
+            min-width: 180px;
+            background-color: white;
+            border-radius: 12px;
+            border: 2px solid #e9ecef;
+            padding: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: relative;
+        }
+        
+        .grouping-card:hover {
+            border-color: #26d0ce;
+            background-color: #f0fdfc;
+        }
+        
+        .grouping-card.active {
+            border-color: #26d0ce;
+            background-color: #e8f8f7;
+            box-shadow: 0 2px 8px rgba(38, 208, 206, 0.2);
+        }
+        
+        .grouping-card-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: #1a2980;
+            font-size: 0.95rem;
+        }
+        
+        .grouping-card-header input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            cursor: pointer;
+            accent-color: #26d0ce;
+        }
+        
+        .grouping-card-header label {
+            margin: 0;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+        
+        .grouping-card-badges {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+        
+        .category-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: white;
+            min-width: 26px;
+        }
+        
+        .category-badge.level-1 { background-color: #FF6B6B; }
+        .category-badge.level-2 { background-color: #4ECDC4; }
+        .category-badge.level-3 { background-color: #FFD166; color: #333; }
+        .category-badge.level-4 { background-color: #06D6A0; }
+        .category-badge.level-5 { background-color: #118AB2; }
+        .category-badge.level-6 { background-color: #EF476F; }
+        
+        .grouping-card-legend {
+            display: none;
+            font-size: 0.78rem;
+            color: #555;
+            line-height: 1.5;
+            border-top: 1px dashed #d0d7de;
+            padding-top: 8px;
+            margin-top: 4px;
+        }
+        
+        .grouping-card.active .grouping-card-legend {
+            display: block;
+        }
+        
+        .grouping-card-legend .abbr-item {
+            display: inline-block;
+            margin-right: 8px;
+            margin-bottom: 2px;
+        }
+        
+        .grouping-card-legend .abbr-code {
+            display: inline-block;
+            background-color: #1a2980;
+            color: white;
+            padding: 0px 5px;
+            border-radius: 3px;
+            font-weight: 700;
+            font-size: 0.7rem;
+            margin-right: 2px;
+        }
         
         .app-container {
             display: flex;
@@ -129,6 +269,81 @@
         .section-title i {
             color: #26d0ce;
             font-size: 1.2em;
+        }
+        
+        /* RESUMO DE CATEGORIAS (acima da label "Adicione os nomes") */
+        .category-summary {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid #26d0ce;
+        }
+        
+        .category-summary-title {
+            font-size: 0.9rem;
+            color: #1a2980;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .category-summary-title i {
+            color: #26d0ce;
+            font-size: 0.95rem;
+        }
+        
+        .category-summary-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        
+        .category-summary-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background-color: white;
+            border-radius: 12px;
+            padding: 4px 10px;
+            font-size: 0.85rem;
+            border: 1px solid #e9ecef;
+            color: #1a2980;
+            font-weight: 500;
+        }
+        
+        .category-summary-item .cat-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 22px;
+            height: 22px;
+            background-color: #1a2980;
+            color: white;
+            border-radius: 50%;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0 4px;
+        }
+        
+        .category-summary-item .cat-abbr {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: white;
+            min-width: 22px;
+        }
+        
+        .category-summary-empty {
+            font-size: 0.85rem;
+            color: #999;
+            font-style: italic;
         }
         
         .input-group {
@@ -307,51 +522,18 @@
             min-height: 44px;
         }
         
-        .player-tag.number-1 {
-            background-color: #ffeaea;
-            color: #d63031;
-            border: 1px solid #ffb8b8;
-        }
-        
-        .player-tag.number-2 {
-            background-color: #e8f8f7;
-            color: #00a896;
-            border: 1px solid #b2e4e0;
-        }
-        
-        .player-tag.number-3 {
-            background-color: #fff8e1;
-            color: #f39c12;
-            border: 1px solid #ffeaa7;
-        }
-        
         .player-tag i {
             color: #26d0ce;
         }
         
-        .player-tag.number-1 i {
-            color: #FF6B6B;
+        .player-tag.category-tag {
+            border-width: 2px;
         }
         
-        .player-tag.number-2 i {
-            color: #4ECDC4;
-        }
-        
-        .player-tag.number-3 i {
-            color: #FFD166;
-        }
-        
-        .player-number-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 26px;
-            height: 26px;
-            background-color: white;
-            border-radius: 50%;
-            font-weight: 700;
-            font-size: 0.9rem;
-            margin-left: 5px;
+        .player-tag.category-tag .category-badge {
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            min-width: 28px;
         }
         
         .teams-container {
@@ -389,22 +571,11 @@
             align-items: center;
             gap: 12px;
             font-size: 1.1rem;
+            flex-wrap: wrap;
         }
         
         .team-player:last-child {
             border-bottom: none;
-        }
-        
-        .team-player.player-number-1 {
-            color: #d63031;
-        }
-        
-        .team-player.player-number-2 {
-            color: #00a896;
-        }
-        
-        .team-player.player-number-3 {
-            color: #f39c12;
         }
         
         .team-player .player-number {
@@ -421,25 +592,15 @@
             flex-shrink: 0;
         }
         
-        .team-player.player-number-1 .player-number {
-            background-color: #ffeaea;
-            color: #d63031;
-        }
-        
-        .team-player.player-number-2 .player-number {
-            background-color: #e8f8f7;
-            color: #00a896;
-        }
-        
-        .team-player.player-number-3 .player-number {
-            background-color: #fff8e1;
-            color: #f39c12;
-        }
-        
-        .number-indicator {
-            font-weight: bold;
-            margin-left: 5px;
-            font-size: 1em;
+        .team-player .player-category-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: white;
+            margin-left: auto;
         }
         
         .empty-team {
@@ -485,6 +646,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
+            flex-wrap: wrap;
         }
         
         .number-distribution-info i {
@@ -510,118 +672,41 @@
             padding-bottom: env(safe-area-inset-bottom);
         }
         
-        /* Melhorias específicas para telas pequenas (iPhone) */
         @media (max-width: 768px) {
-            .container {
-                padding: 15px;
-            }
-            
-            .app-container {
-                flex-direction: column;
-                gap: 20px;
-            }
-            
-            .input-section, .output-section {
-                width: 100%;
-                min-width: unset;
-                padding: 20px;
-            }
-            
-            .config-group {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 15px;
-            }
-            
-            .config-item {
-                min-width: 100%;
-            }
-            
-            select {
-                padding: 18px 20px;
-                font-size: 1.1rem;
-            }
-            
-            .buttons {
-                flex-direction: column;
-            }
-            
-            button {
-                width: 100%;
-                min-height: 64px;
-                font-size: 1.2rem;
-            }
-            
-            .teams-container {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-            
-            .results-info {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 10px;
-            }
-            
-            #playerInput {
-                font-size: 1.1rem;
-                min-height: 160px;
-            }
+            .container { padding: 15px; }
+            .app-container { flex-direction: column; gap: 20px; }
+            .input-section, .output-section { width: 100%; min-width: unset; padding: 20px; }
+            .config-group { flex-direction: column; align-items: stretch; gap: 15px; }
+            .config-item { min-width: 100%; }
+            select { padding: 18px 20px; font-size: 1.1rem; }
+            .buttons { flex-direction: column; }
+            button { width: 100%; min-height: 64px; font-size: 1.2rem; }
+            .teams-container { grid-template-columns: 1fr; gap: 20px; }
+            .results-info { flex-direction: column; align-items: flex-start; gap: 10px; }
+            #playerInput { font-size: 1.1rem; min-height: 160px; }
+            .grouping-options { flex-direction: column; }
+            .grouping-card { min-width: 100%; }
+            .grouping-section { padding: 18px; }
         }
         
-        /* iPhone SE e telas muito pequenas */
         @media (max-width: 375px) {
-            .container {
-                padding: 12px;
-            }
-            
-            .input-section, .output-section {
-                padding: 18px;
-            }
-            
-            .section-title {
-                font-size: 1.4rem;
-            }
-            
-            button {
-                padding: 16px;
-                font-size: 1.1rem;
-            }
-            
-            .player-tag {
-                padding: 10px 16px;
-                font-size: 0.95rem;
-            }
+            .container { padding: 12px; }
+            .input-section, .output-section { padding: 18px; }
+            .section-title { font-size: 1.4rem; }
+            button { padding: 16px; font-size: 1.1rem; }
+            .player-tag { padding: 10px 16px; font-size: 0.95rem; }
         }
         
-        /* iPad */
         @media (min-width: 768px) and (max-width: 1024px) {
-            .app-container {
-                flex-direction: row;
-            }
-            
-            .input-section, .output-section {
-                min-width: calc(50% - 15px);
-            }
-            
-            .teams-container {
-                grid-template-columns: repeat(2, 1fr);
-            }
+            .app-container { flex-direction: row; }
+            .input-section, .output-section { min-width: calc(50% - 15px); }
+            .teams-container { grid-template-columns: repeat(2, 1fr); }
         }
         
-        /* Safari específico - ajustes */
         @supports (-webkit-touch-callout: none) {
-            body {
-                min-height: -webkit-fill-available;
-            }
-            
-            .input-section, .output-section {
-                background-color: rgba(255, 255, 255, 0.98);
-            }
-            
-            #playerInput, select, button {
-                border-radius: 14px;
-            }
+            body { min-height: -webkit-fill-available; }
+            .input-section, .output-section, .grouping-section { background-color: rgba(255, 255, 255, 0.98); }
+            #playerInput, select, button { border-radius: 14px; }
         }
     </style>
 </head>
@@ -631,30 +716,119 @@
             <h1><i class="fas fa-volleyball-ball"></i> Sorteador de Times de Vôlei</h1>
             <p class="subtitle">Digite os nomes dos jogadores, escolha a quantidade de times e clique em "Sortear Times". O sorteio pode ser refeito quantas vezes quiser mantendo os nomes inseridos.</p>
             <div class="special-note">
-                <p><strong>Dica:</strong> Adicione um número (1, 2 ou 3) no final do nome para controlar a distribuição (ex: "João 1", "Maria 2", "Pedro 3"). <strong>Jogadores com o mesmo número serão colocados em times diferentes.</strong></p>
+                <p><strong>Dica:</strong> Adicione uma categoria no final do nome para controlar a distribuição. Escolha <strong>um</strong> tipo de agrupamento abaixo e use as abreviações indicadas.</p>
                 <div class="number-examples">
                     <div class="number-example number-1">Número 1 - Vermelho</div>
                     <div class="number-example number-2">Número 2 - Verde</div>
                     <div class="number-example number-3">Número 3 - Amarelo</div>
+                    <div class="number-example number-4">Número 4 - Verde Esmeralda</div>
+                    <div class="number-example number-5">Número 5 - Azul</div>
+                    <div class="number-example number-6">Número 6 - Rosa</div>
                 </div>
             </div>
         </header>
+
+        <!-- SEÇÃO DE AGRUPAMENTO EXCLUSIVO (ACIMA DO APP) -->
+        <section class="grouping-section">
+            <div class="grouping-title"><i class="fas fa-layer-group"></i> Tipo de Agrupamento (exclusivo):</div>
+            <div class="grouping-options" id="groupingOptions">
+                <!-- Números -->
+                <div class="grouping-card" id="cardNumbers">
+                    <div class="grouping-card-header">
+                        <input type="radio" name="groupingType" id="catNumbers" value="numbers" checked>
+                        <label for="catNumbers">Números</label>
+                    </div>
+                    <div class="grouping-card-badges">
+                        <span class="category-badge level-1">1</span>
+                        <span class="category-badge level-2">2</span>
+                        <span class="category-badge level-3">3</span>
+                        <span class="category-badge level-4">4</span>
+                        <span class="category-badge level-5">5</span>
+                        <span class="category-badge level-6">6</span>
+                    </div>
+                    <div class="grouping-card-legend" id="legendNumbers">
+                        Use <span class="abbr-code">1</span> a <span class="abbr-code">6</span> no final do nome. Ex: "João 1". Mesmo número = times diferentes.
+                    </div>
+                </div>
+
+                <!-- Posições -->
+                <div class="grouping-card" id="cardPositions">
+                    <div class="grouping-card-header">
+                        <input type="radio" name="groupingType" id="catPositions" value="positions">
+                        <label for="catPositions">Posições</label>
+                    </div>
+                    <div class="grouping-card-badges">
+                        <span class="category-badge level-1">LB</span>
+                        <span class="category-badge level-2">LV</span>
+                        <span class="category-badge level-3">P</span>
+                        <span class="category-badge level-4">O</span>
+                        <span class="category-badge level-5">C</span>
+                    </div>
+                    <div class="grouping-card-legend" id="legendPositions">
+                        <span class="abbr-item"><span class="abbr-code">LB</span> Líbero</span>
+                        <span class="abbr-item"><span class="abbr-code">LV</span> Levantador</span>
+                        <span class="abbr-item"><span class="abbr-code">P</span> Ponta</span>
+                        <span class="abbr-item"><span class="abbr-code">O</span> Oposto</span>
+                        <span class="abbr-item"><span class="abbr-code">C</span> Central</span>
+                    </div>
+                </div>
+
+                <!-- Níveis -->
+                <div class="grouping-card" id="cardLevels">
+                    <div class="grouping-card-header">
+                        <input type="radio" name="groupingType" id="catLevels" value="levels">
+                        <label for="catLevels">Níveis</label>
+                    </div>
+                    <div class="grouping-card-badges">
+                        <span class="category-badge level-1">IN</span>
+                        <span class="category-badge level-2">IT</span>
+                        <span class="category-badge level-3">AV</span>
+                    </div>
+                    <div class="grouping-card-legend" id="legendLevels">
+                        <span class="abbr-item"><span class="abbr-code">IN</span> Iniciante</span>
+                        <span class="abbr-item"><span class="abbr-code">IT</span> Intermediário</span>
+                        <span class="abbr-item"><span class="abbr-code">AV</span> Avançado</span>
+                    </div>
+                </div>
+
+                <!-- Sem agrupamento -->
+                <div class="grouping-card" id="cardNone">
+                    <div class="grouping-card-header">
+                        <input type="radio" name="groupingType" id="catNone" value="none">
+                        <label for="catNone">Sem agrupamento</label>
+                    </div>
+                    <div class="grouping-card-badges">
+                        <span class="category-badge" style="background-color: #6c757d;">—</span>
+                    </div>
+                    <div class="grouping-card-legend" id="legendNone">
+                        Nenhuma categoria é considerada. Todos os jogadores são distribuídos aleatoriamente.
+                    </div>
+                </div>
+            </div>
+        </section>
         
         <div class="app-container">
             <section class="input-section">
                 <h2 class="section-title"><i class="fas fa-users"></i> Jogadores</h2>
+
+                <!-- RESUMO DE CATEGORIAS (acima da label) -->
+                <div class="category-summary">
+                    <div class="category-summary-title"><i class="fas fa-chart-pie"></i> Contagem por categoria:</div>
+                    <div class="category-summary-items" id="categorySummaryItems">
+                        <span class="category-summary-empty">Nenhum jogador adicionado ainda.</span>
+                    </div>
+                </div>
                 
                 <div class="input-group">
                     <label for="playerInput">Adicione os nomes dos jogadores:</label>
                     <textarea id="playerInput" placeholder="Digite um nome por linha ou separe por vírgulas:
 Exemplo: 
 João 1, Maria 2, Pedro 3
-Ana 1, Carlos 2
-Fernanda, Ricardo 3, Juliana 1
+Ana LB, Carlos P
+Fernanda C, Ricardo O, Juliana LV
 
-Jogadores com o mesmo número serão colocados em times diferentes."></textarea>
+Jogadores com a mesma categoria serão colocados em times diferentes."></textarea>
                     <p class="input-hint">Os nomes serão mantidos mesmo após sortear novos times.</p>
-                    <p class="input-hint special-hint">Jogadores com números (1, 2 ou 3) serão distribuídos em times diferentes.</p>
                 </div>
                 
                 <div class="config-group">
@@ -717,7 +891,6 @@ Jogadores com o mesmo número serão colocados em times diferentes."></textarea>
                 </div>
                 
                 <div class="teams-container" id="teamsContainer">
-                    <!-- Times serão exibidos aqui -->
                     <div class="empty-team">
                         <p>Os times sorteados aparecerão aqui.</p>
                     </div>
@@ -727,12 +900,11 @@ Jogadores com o mesmo número serão colocados em times diferentes."></textarea>
         
         <footer>
             <p>Sorteador de Times de Vôlei &copy; 2023 - Compatível com iPhone, iPad e Android</p>
-            <p>Jogadores com o mesmo número (1, 2 ou 3) são colocados em times diferentes.</p>
+            <p>Jogadores com a mesma categoria são colocados em times diferentes.</p>
         </footer>
     </div>
 
     <script>
-        // Elementos DOM
         const playerInput = document.getElementById('playerInput');
         const teamCountSelect = document.getElementById('teamCount');
         const playersPerTeamSelect = document.getElementById('playersPerTeam');
@@ -745,102 +917,295 @@ Jogadores com o mesmo número serão colocados em times diferentes."></textarea>
         const timestamp = document.getElementById('timestamp');
         const numberDistributionInfo = document.getElementById('numberDistributionInfo');
         const numberDistributionText = document.getElementById('numberDistributionText');
+        const categorySummaryItems = document.getElementById('categorySummaryItems');
+
+        const radioNumbers = document.getElementById('catNumbers');
+        const radioPositions = document.getElementById('catPositions');
+        const radioLevels = document.getElementById('catLevels');
+        const radioNone = document.getElementById('catNone');
+        const cardNumbers = document.getElementById('cardNumbers');
+        const cardPositions = document.getElementById('cardPositions');
+        const cardLevels = document.getElementById('cardLevels');
+        const cardNone = document.getElementById('cardNone');
         
-        // Armazenamento dos jogadores
         let players = [];
-        let numberedPlayers = { 1: [], 2: [], 3: [] };
-        let regularPlayers = [];
+        let categorizedPlayers = [];
+        let currentGrouping = 'numbers'; // 'numbers' | 'positions' | 'levels' | 'none'
         
-        // Cores para os times
         const teamColors = [
             '#1a2980', '#26d0ce', '#FF6B6B', '#4ECDC4', 
             '#FFD166', '#06D6A0', '#118AB2', '#EF476F'
         ];
         
-        // Variável para controlar se já está processando um sorteio
         let isSorting = false;
-        
-        // Inicialização
+
+        const ABBREVIATIONS = {
+            positions: {
+                'LB': { label: 'Líbero', color: '#FF6B6B', level: 1 },
+                'LV': { label: 'Levantador', color: '#4ECDC4', level: 2 },
+                'P':  { label: 'Ponta', color: '#FFD166', level: 3 },
+                'O':  { label: 'Oposto', color: '#06D6A0', level: 4 },
+                'C':  { label: 'Central', color: '#118AB2', level: 5 }
+            },
+            levels: {
+                'IN': { label: 'Iniciante', color: '#FF6B6B', level: 1 },
+                'IT': { label: 'Intermediário', color: '#4ECDC4', level: 2 },
+                'AV': { label: 'Avançado', color: '#FFD166', level: 3 }
+            },
+            numbers: {
+                '1': { color: '#FF6B6B', level: 1 },
+                '2': { color: '#4ECDC4', level: 2 },
+                '3': { color: '#FFD166', level: 3 },
+                '4': { color: '#06D6A0', level: 4 },
+                '5': { color: '#118AB2', level: 5 },
+                '6': { color: '#EF476F', level: 6 }
+            }
+        };
+
         function init() {
-            // Carregar jogadores do localStorage se existirem
             try {
                 const savedPlayers = localStorage.getItem('volleyballPlayers');
                 if (savedPlayers) {
                     players = JSON.parse(savedPlayers);
-                    classifyPlayers();
-                    updatePlayersList();
                     playerInput.value = players.join(', ');
                 }
-            } catch (e) {
-                console.log("Erro ao carregar dados salvos:", e);
-            }
+            } catch (e) { console.log("Erro ao carregar dados salvos:", e); }
+
+            try {
+                const savedGrouping = localStorage.getItem('volleyballGrouping');
+                if (savedGrouping && ['numbers','positions','levels','none'].includes(savedGrouping)) {
+                    currentGrouping = savedGrouping;
+                }
+            } catch (e) { console.log("Erro ao carregar agrupamento:", e); }
+
+            setRadioFromGrouping();
+            updateCardStates();
+            classifyPlayers();
+            updatePlayersList();
+            updateCategorySummary();
             
-            // Adicionar eventos otimizados para toque
             playerInput.addEventListener('input', debounce(processPlayerInput, 300));
             sortButton.addEventListener('click', handleSortClick);
             clearButton.addEventListener('click', handleClearClick);
+
+            radioNumbers.addEventListener('change', handleGroupingChange);
+            radioPositions.addEventListener('change', handleGroupingChange);
+            radioLevels.addEventListener('change', handleGroupingChange);
+            radioNone.addEventListener('change', handleGroupingChange);
             
-            // Adicionar eventos de toque para melhor feedback
-            sortButton.addEventListener('touchstart', function() {
-                this.style.opacity = '0.8';
-            });
-            sortButton.addEventListener('touchend', function() {
-                this.style.opacity = '1';
-            });
+            sortButton.addEventListener('touchstart', function() { this.style.opacity = '0.8'; });
+            sortButton.addEventListener('touchend', function() { this.style.opacity = '1'; });
+            clearButton.addEventListener('touchstart', function() { this.style.opacity = '0.8'; });
+            clearButton.addEventListener('touchend', function() { this.style.opacity = '1'; });
             
-            clearButton.addEventListener('touchstart', function() {
-                this.style.opacity = '0.8';
-            });
-            clearButton.addEventListener('touchend', function() {
-                this.style.opacity = '1';
-            });
-            
-            // Sortear times automaticamente se já houver jogadores
             if (players.length > 0) {
-                setTimeout(() => {
-                    sortTeams();
-                }, 100);
+                setTimeout(() => { sortTeams(); }, 100);
             }
             
-            // Prevenir comportamento padrão do Safari para toque prolongado
             document.addEventListener('touchstart', function(e) {
-                if (e.touches.length > 1) {
-                    e.preventDefault();
-                }
+                if (e.touches.length > 1) { e.preventDefault(); }
             }, { passive: false });
-            
-            // Remover o evento de resize que estava causando o problema
-            // O scroll no iOS não deve disparar um novo sorteio
+        }
+
+        function setRadioFromGrouping() {
+            radioNumbers.checked = currentGrouping === 'numbers';
+            radioPositions.checked = currentGrouping === 'positions';
+            radioLevels.checked = currentGrouping === 'levels';
+            radioNone.checked = currentGrouping === 'none';
+        }
+
+        function handleGroupingChange(e) {
+            currentGrouping = e.target.value;
+            updateCardStates();
+            classifyPlayers();
+            updatePlayersList();
+            updateCategorySummary();
+            try {
+                localStorage.setItem('volleyballGrouping', currentGrouping);
+            } catch (err) { console.log("Erro ao salvar agrupamento:", err); }
+        }
+
+        function updateCardStates() {
+            cardNumbers.classList.toggle('active', currentGrouping === 'numbers');
+            cardPositions.classList.toggle('active', currentGrouping === 'positions');
+            cardLevels.classList.toggle('active', currentGrouping === 'levels');
+            cardNone.classList.toggle('active', currentGrouping === 'none');
         }
         
-        // Classificar jogadores em regulares e numerados
+        // Classificar jogadores baseado APENAS no agrupamento ativo
         function classifyPlayers() {
-            // Reiniciar as listas
-            numberedPlayers = { 1: [], 2: [], 3: [] };
-            regularPlayers = [];
+            categorizedPlayers = [];
             
             players.forEach(player => {
-                // Verificar se o jogador tem um número no final (1, 2 ou 3)
-                const match = player.match(/\s*([123])\s*$/);
-                if (match) {
-                    const number = parseInt(match[1]);
-                    const nameWithoutNumber = player.replace(/\s*[123]\s*$/, '').trim();
-                    numberedPlayers[number].push({
-                        name: nameWithoutNumber,
-                        number: number,
-                        fullName: player
-                    });
-                } else {
-                    regularPlayers.push({
-                        name: player,
-                        number: 0,
-                        fullName: player
+                let categorized = false;
+                const trimmed = player.trim();
+
+                if (currentGrouping === 'positions') {
+                    const twoLetterMatch = trimmed.match(/\s+(LB|LV)\s*$/i);
+                    const oneLetterMatch = trimmed.match(/\s+([POC])\s*$/i);
+                    
+                    let abbr = null;
+                    let namePart = null;
+                    
+                    if (twoLetterMatch) {
+                        abbr = twoLetterMatch[1].toUpperCase();
+                        namePart = trimmed.replace(/\s+(LB|LV)\s*$/i, '').trim();
+                    } else if (oneLetterMatch) {
+                        abbr = oneLetterMatch[1].toUpperCase();
+                        namePart = trimmed.replace(/\s+[POC]\s*$/i, '').trim();
+                    }
+                    
+                    if (abbr && ABBREVIATIONS.positions[abbr] && namePart) {
+                        categorizedPlayers.push({
+                            name: namePart,
+                            category: abbr,
+                            categoryType: 'positions',
+                            fullName: player.trim()
+                        });
+                        categorized = true;
+                    }
+                } else if (currentGrouping === 'levels') {
+                    const levelMatch = trimmed.match(/\s+(IN|IT|AV)\s*$/i);
+                    if (levelMatch) {
+                        const abbr = levelMatch[1].toUpperCase();
+                        if (ABBREVIATIONS.levels[abbr]) {
+                            const name = trimmed.replace(/\s+(IN|IT|AV)\s*$/i, '').trim();
+                            if (name) {
+                                categorizedPlayers.push({
+                                    name: name,
+                                    category: abbr,
+                                    categoryType: 'levels',
+                                    fullName: player.trim()
+                                });
+                                categorized = true;
+                            }
+                        }
+                    }
+                } else if (currentGrouping === 'numbers') {
+                    const numMatch = trimmed.match(/\s*([1-6])\s*$/);
+                    if (numMatch) {
+                        const number = numMatch[1];
+                        const name = trimmed.replace(/\s*[1-6]\s*$/, '').trim();
+                        if (name) {
+                            categorizedPlayers.push({
+                                name: name,
+                                category: number,
+                                categoryType: 'numbers',
+                                fullName: player.trim()
+                            });
+                            categorized = true;
+                        }
+                    }
+                }
+
+                if (!categorized) {
+                    categorizedPlayers.push({
+                        name: player.trim(),
+                        category: null,
+                        categoryType: null,
+                        fullName: player.trim()
                     });
                 }
             });
+
+            categorizedPlayers.sort((a, b) => {
+                if (a.categoryType && !b.categoryType) return -1;
+                if (!a.categoryType && b.categoryType) return 1;
+                return 0;
+            });
+        }
+
+        function getCategoryColor(catType, catValue) {
+            if (catType === 'numbers') return ABBREVIATIONS.numbers[catValue]?.color || '#1a2980';
+            if (catType === 'positions') return ABBREVIATIONS.positions[catValue]?.color || '#1a2980';
+            if (catType === 'levels') return ABBREVIATIONS.levels[catValue]?.color || '#1a2980';
+            return '#1a2980';
+        }
+
+        function getCategoryTextColor(catType, catValue) {
+            if (catType === 'numbers' && catValue === '3') return '#333';
+            if (catType === 'positions' && catValue === 'P') return '#333';
+            if (catType === 'levels' && catValue === 'AV') return '#333';
+            return 'white';
+        }
+
+        // ATUALIZAR RESUMO DE CATEGORIAS
+        function updateCategorySummary() {
+            categorySummaryItems.innerHTML = '';
+            
+            if (currentGrouping === 'none') {
+                const total = categorizedPlayers.length;
+                if (total === 0) {
+                    categorySummaryItems.innerHTML = '<span class="category-summary-empty">Nenhum jogador adicionado ainda.</span>';
+                    return;
+                }
+                const item = document.createElement('span');
+                item.className = 'category-summary-item';
+                item.innerHTML = `<span class="cat-count">${total}</span> Total de jogadores (sem agrupamento)`;
+                categorySummaryItems.appendChild(item);
+                return;
+            }
+
+            // Contar por categoria
+            const counts = {};
+            categorizedPlayers.forEach(p => {
+                if (p.categoryType && p.category) {
+                    const key = p.category;
+                    counts[key] = (counts[key] || 0) + 1;
+                }
+            });
+
+            const regularCount = categorizedPlayers.filter(p => !p.categoryType).length;
+
+            // Definir ordem e rótulos conforme o agrupamento
+            let order = [];
+            let labels = {};
+            if (currentGrouping === 'numbers') {
+                order = ['1','2','3','4','5','6'];
+                labels = { '1':'1','2':'2','3':'3','4':'4','5':'5','6':'6' };
+            } else if (currentGrouping === 'positions') {
+                order = ['LB','LV','P','O','C'];
+                labels = { 'LB':'Líbero','LV':'Levantador','P':'Ponta','O':'Oposto','C':'Central' };
+            } else if (currentGrouping === 'levels') {
+                order = ['IN','IT','AV'];
+                labels = { 'IN':'Iniciante','IT':'Intermediário','AV':'Avançado' };
+            }
+
+            let hasAny = false;
+
+            order.forEach(cat => {
+                if (counts[cat] > 0) {
+                    hasAny = true;
+                    const color = getCategoryColor(currentGrouping, cat);
+                    const textColor = getCategoryTextColor(currentGrouping, cat);
+                    const item = document.createElement('span');
+                    item.className = 'category-summary-item';
+                    item.innerHTML = `
+                        <span class="cat-abbr" style="background-color: ${color}; color: ${textColor};">${cat}</span>
+                        <span>${labels[cat]}</span>
+                        <span class="cat-count">${counts[cat]}</span>
+                    `;
+                    categorySummaryItems.appendChild(item);
+                }
+            });
+
+            if (regularCount > 0) {
+                hasAny = true;
+                const item = document.createElement('span');
+                item.className = 'category-summary-item';
+                item.innerHTML = `
+                    <span class="cat-abbr" style="background-color: #6c757d;">—</span>
+                    <span>Sem categoria</span>
+                    <span class="cat-count">${regularCount}</span>
+                `;
+                categorySummaryItems.appendChild(item);
+            }
+
+            if (!hasAny) {
+                categorySummaryItems.innerHTML = '<span class="category-summary-empty">Nenhum jogador adicionado ainda.</span>';
+            }
         }
         
-        // Debounce para processamento de entrada
         function debounce(func, wait) {
             let timeout;
             return function executedFunction(...args) {
@@ -853,7 +1218,6 @@ Jogadores com o mesmo número serão colocados em times diferentes."></textarea>
             };
         }
         
-        // Processar entrada de jogadores
         function processPlayerInput() {
             const input = playerInput.value.trim();
             
@@ -861,26 +1225,20 @@ Jogadores com o mesmo número serão colocados em times diferentes."></textarea>
                 players = [];
                 classifyPlayers();
                 updatePlayersList();
-                try {
-                    localStorage.removeItem('volleyballPlayers');
-                } catch (e) {
-                    console.log("Erro ao limpar localStorage:", e);
-                }
+                updateCategorySummary();
+                try { localStorage.removeItem('volleyballPlayers'); } catch (e) {}
                 return;
             }
             
-            // Separar por vírgulas ou quebras de linha
             const newPlayers = input.split(/[\n,]/)
                 .map(name => name.trim())
                 .filter(name => name.length > 0);
             
-            // Remover duplicados, mantendo a primeira ocorrência
             const uniquePlayers = [];
             const seen = new Set();
             
             for (const player of newPlayers) {
-                // Normalizar o formato (remover espaços extras do número)
-                const normalizedPlayer = player.replace(/\s*([123])\s*$/, ' $1').trim();
+                const normalizedPlayer = player.replace(/\s+/g, ' ').trim();
                 if (!seen.has(normalizedPlayer)) {
                     seen.add(normalizedPlayer);
                     uniquePlayers.push(normalizedPlayer);
@@ -890,21 +1248,11 @@ Jogadores com o mesmo número serão colocados em times diferentes."></textarea>
             players = uniquePlayers;
             classifyPlayers();
             updatePlayersList();
+            updateCategorySummary();
             
-            // Salvar no localStorage
-            try {
-                localStorage.setItem('volleyballPlayers', JSON.stringify(players));
-            } catch (e) {
-                console.log("Erro ao salvar no localStorage:", e);
-                try {
-                    sessionStorage.setItem('volleyballPlayers', JSON.stringify(players));
-                } catch (e2) {
-                    console.log("Erro ao salvar no sessionStorage:", e2);
-                }
-            }
+            try { localStorage.setItem('volleyballPlayers', JSON.stringify(players)); } catch (e) {}
         }
         
-        // Atualizar a lista de jogadores exibida
         function updatePlayersList() {
             playersList.innerHTML = '';
             
@@ -913,59 +1261,42 @@ Jogadores com o mesmo número serão colocados em times diferentes."></textarea>
                 return;
             }
             
-            // Mostrar jogadores numerados primeiro, agrupados por número
-            [1, 2, 3].forEach(number => {
-                if (numberedPlayers[number].length > 0) {
-                    numberedPlayers[number].forEach(playerData => {
-                        const playerTag = document.createElement('div');
-                        playerTag.className = `player-tag number-${number}`;
-                        playerTag.innerHTML = `
-                            <i class="fas fa-user"></i> 
-                            ${playerData.name}
-                            <span class="player-number-badge number-${number}">${number}</span>
-                        `;
-                        playerTag.setAttribute('role', 'listitem');
-                        playerTag.title = `Jogador com número ${number} (será colocado em time diferente de outros com número ${number})`;
-                        playersList.appendChild(playerTag);
-                    });
-                }
-            });
-            
-            // Mostrar jogadores regulares
-            regularPlayers.forEach(playerData => {
+            categorizedPlayers.forEach(playerData => {
                 const playerTag = document.createElement('div');
                 playerTag.className = 'player-tag';
-                playerTag.innerHTML = `<i class="fas fa-user"></i> ${playerData.name}`;
                 playerTag.setAttribute('role', 'listitem');
+                
+                if (playerData.categoryType && playerData.category) {
+                    playerTag.classList.add('category-tag');
+                    const color = getCategoryColor(playerData.categoryType, playerData.category);
+                    const textColor = getCategoryTextColor(playerData.categoryType, playerData.category);
+                    playerTag.innerHTML = `
+                        <i class="fas fa-user"></i> 
+                        ${playerData.name}
+                        <span class="category-badge" style="background-color: ${color}; color: ${textColor};">${playerData.category}</span>
+                    `;
+                } else {
+                    playerTag.innerHTML = `<i class="fas fa-user"></i> ${playerData.name}`;
+                }
+                
                 playersList.appendChild(playerTag);
             });
             
-            // Acessibilidade
             playersList.setAttribute('role', 'list');
             playersList.setAttribute('aria-label', 'Lista de jogadores');
         }
         
-        // Manipulador de clique no botão de sortear
         function handleSortClick() {
-            if (isSorting) return; // Previne múltiplos cliques rápidos
-            
-            if ('vibrate' in navigator) {
-                navigator.vibrate(50);
-            }
-            
+            if (isSorting) return;
+            if ('vibrate' in navigator) navigator.vibrate(50);
             sortTeams();
         }
         
-        // Manipulador de clique no botão de limpar
         function handleClearClick() {
-            if ('vibrate' in navigator) {
-                navigator.vibrate(50);
-            }
-            
+            if ('vibrate' in navigator) navigator.vibrate(50);
             clearAll();
         }
         
-        // Função principal para sortear times
         function sortTeams() {
             if (isSorting) return;
             
@@ -981,48 +1312,59 @@ Jogadores com o mesmo número serão colocados em times diferentes."></textarea>
                 const playersPerTeamSetting = parseInt(playersPerTeamSelect.value);
                 const forceEqualTeams = forceEqualTeamsCheckbox.checked;
                 
-                // Calcular tamanho alvo para cada time
                 let targetPlayersPerTeam;
                 if (playersPerTeamSetting === 0) {
-                    // Modo automático - calcular divisão igualitária
                     targetPlayersPerTeam = Math.floor(players.length / teamCount);
                     if (targetPlayersPerTeam < 1) targetPlayersPerTeam = 1;
                 } else {
                     targetPlayersPerTeam = playersPerTeamSetting;
                 }
                 
-                // Criar times
                 const teams = Array.from({ length: teamCount }, () => []);
                 
-                // Primeiro distribuir jogadores numerados, garantindo que jogadores com o mesmo número vão para times diferentes
-                distributeNumberedPlayers(teams, teamCount, forceEqualTeams, targetPlayersPerTeam);
+                const grouped = new Map();
+                const regulars = [];
                 
-                // Depois distribuir jogadores regulares de forma balanceada
-                distributeRegularPlayers(teams, teamCount, forceEqualTeams, targetPlayersPerTeam, playersPerTeamSetting);
+                categorizedPlayers.forEach(p => {
+                    if (p.categoryType && p.category) {
+                        const key = p.categoryType + ':' + p.category;
+                        if (!grouped.has(key)) grouped.set(key, []);
+                        grouped.get(key).push(p);
+                    } else {
+                        regulars.push(p);
+                    }
+                });
                 
-                // Se estamos forçando times iguais, rebalancear se necessário
+                grouped.forEach((group) => { shuffleArray(group); });
+                shuffleArray(regulars);
+                
+                grouped.forEach((group, key) => {
+                    const [catType, catValue] = key.split(':');
+                    
+                    group.forEach((player) => {
+                        let bestTeamIdx = findBestTeamForCategorized(teams, teamCount, player, targetPlayersPerTeam, forceEqualTeams, catType, catValue);
+                        teams[bestTeamIdx].push(player);
+                    });
+                });
+                
+                regulars.forEach(player => {
+                    let bestTeamIdx = findBestTeamForRegular(teams, teamCount, targetPlayersPerTeam, forceEqualTeams);
+                    teams[bestTeamIdx].push(player);
+                });
+                
                 if (forceEqualTeams) {
-                    rebalanceTeams(teams, teamCount, targetPlayersPerTeam, playersPerTeamSetting);
+                    rebalanceTeams(teams, teamCount, targetPlayersPerTeam);
                 }
                 
-                // Exibir times
                 displayTeams(teams, targetPlayersPerTeam);
-                
-                // Atualizar resumo
                 updateResultsSummary(teams, targetPlayersPerTeam);
-                
-                // Atualizar informação de distribuição de números
-                updateNumberDistributionInfo(teams);
-                
-                // Atualizar timestamp
+                updateDistributionInfo(teams);
                 updateTimestamp();
                 
-                // Rolar suavemente para os resultados em dispositivos móveis (apenas se não estiver no topo)
                 if (window.innerWidth <= 768 && window.scrollY > 100) {
                     setTimeout(() => {
                         document.querySelector('.output-section').scrollIntoView({ 
-                            behavior: 'smooth',
-                            block: 'start'
+                            behavior: 'smooth', block: 'start'
                         });
                     }, 300);
                 }
@@ -1033,61 +1375,44 @@ Jogadores com o mesmo número serão colocados em times diferentes."></textarea>
                 isSorting = false;
             }
         }
-        
-        // Distribuir jogadores numerados garantindo que jogadores com o mesmo número vão para times diferentes
-        function distributeNumberedPlayers(teams, teamCount, forceEqualTeams, targetPlayersPerTeam) {
-            // Para cada número (1, 2, 3)
-            [1, 2, 3].forEach(number => {
-                const playersWithThisNumber = [...numberedPlayers[number]];
-                
-                // Embaralhar os jogadores deste número
-                for (let i = playersWithThisNumber.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [playersWithThisNumber[i], playersWithThisNumber[j]] = [playersWithThisNumber[j], playersWithThisNumber[i]];
-                }
-                
-                // Distribuir os jogadores deste número em times diferentes
-                for (let i = 0; i < playersWithThisNumber.length; i++) {
-                    // Encontrar o melhor time para este jogador
-                    let bestTeamIndex = findBestTeamForPlayer(teams, teamCount, playersWithThisNumber[i], forceEqualTeams, targetPlayersPerTeam);
-                    
-                    // Adicionar o jogador ao time escolhido
-                    teams[bestTeamIndex].push(playersWithThisNumber[i]);
-                }
-            });
+
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
         }
-        
-        // Encontrar o melhor time para um jogador
-        function findBestTeamForPlayer(teams, teamCount, player, forceEqualTeams, targetPlayersPerTeam) {
+
+        function findBestTeamForCategorized(teams, teamCount, player, targetPlayersPerTeam, forceEqualTeams, catType, catValue) {
             let bestTeamIndex = 0;
             let bestScore = -Infinity;
             
             for (let i = 0; i < teamCount; i++) {
                 let score = 0;
                 
-                // Penalizar times que já têm jogador com o mesmo número
-                const sameNumberCount = teams[i].filter(p => p.number === player.number).length;
-                score -= sameNumberCount * 100; // Penalidade alta para mesmo número
+                const sameCatCount = teams[i].filter(p => 
+                    p.categoryType === catType && p.category === catValue
+                ).length;
+                score -= sameCatCount * 100;
                 
-                // Se forçando times iguais, penalizar times maiores
+                const sameTypeCount = teams[i].filter(p => p.categoryType === catType).length;
+                score -= sameTypeCount * 15;
+                
                 if (forceEqualTeams) {
-                    const sizeDifference = teams[i].length - targetPlayersPerTeam;
-                    if (sizeDifference > 0) {
-                        score -= sizeDifference * 50; // Penalidade para times muito grandes
-                    } else if (sizeDifference < 0) {
-                        score -= sizeDifference * -30; // Bônus para times menores
+                    const sizeDiff = teams[i].length - targetPlayersPerTeam;
+                    if (sizeDiff >= 0) {
+                        score -= sizeDiff * 50;
+                    } else {
+                        score -= sizeDiff * -30;
                     }
                 } else {
-                    // Sem forçar igualdade, preferir times menores
                     score -= teams[i].length * 10;
                 }
                 
-                // Se o time já atingiu o limite, penalizar fortemente
                 if (targetPlayersPerTeam > 0 && teams[i].length >= targetPlayersPerTeam) {
                     score -= 1000;
                 }
                 
-                // Escolher o time com maior score
                 if (score > bestScore) {
                     bestScore = score;
                     bestTeamIndex = i;
@@ -1096,93 +1421,74 @@ Jogadores com o mesmo número serão colocados em times diferentes."></textarea>
             
             return bestTeamIndex;
         }
-        
-        // Distribuir jogadores regulares de forma balanceada
-        function distributeRegularPlayers(teams, teamCount, forceEqualTeams, targetPlayersPerTeam, playersPerTeamSetting) {
-            // Embaralhar jogadores regulares
-            const shuffledRegularPlayers = [...regularPlayers];
-            for (let i = shuffledRegularPlayers.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [shuffledRegularPlayers[i], shuffledRegularPlayers[j]] = [shuffledRegularPlayers[j], shuffledRegularPlayers[i]];
+
+        function findBestTeamForRegular(teams, teamCount, targetPlayersPerTeam, forceEqualTeams) {
+            let bestTeamIndex = 0;
+            let bestScore = -Infinity;
+            
+            for (let i = 0; i < teamCount; i++) {
+                let score = 0;
+                
+                const categorizedCount = teams[i].filter(p => p.categoryType).length;
+                score -= categorizedCount * 10;
+                score -= teams[i].length * 20;
+                
+                if (targetPlayersPerTeam > 0 && teams[i].length >= targetPlayersPerTeam) {
+                    score -= 1000;
+                }
+                
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestTeamIndex = i;
+                }
             }
             
-            // Distribuir jogadores regulares
-            for (let i = 0; i < shuffledRegularPlayers.length; i++) {
-                const bestTeamIndex = findBestTeamForPlayer(teams, teamCount, shuffledRegularPlayers[i], forceEqualTeams, targetPlayersPerTeam);
-                teams[bestTeamIndex].push(shuffledRegularPlayers[i]);
-            }
+            return bestTeamIndex;
         }
-        
-        // Rebalancear times para garantir tamanhos mais iguais
-        function rebalanceTeams(teams, teamCount, targetPlayersPerTeam, playersPerTeamSetting) {
-            // Calcular tamanhos atuais
-            const teamSizes = teams.map(team => team.length);
-            const minSize = Math.min(...teamSizes);
-            const maxSize = Math.max(...teamSizes);
+
+        function rebalanceTeams(teams, teamCount, targetPlayersPerTeam) {
+            const teamSizes = teams.map(t => t.length);
+            let maxIter = 20;
             
-            // Se a diferença for maior que 1, tentar rebalancear
-            if (maxSize - minSize > 1) {
-                // Tentar mover jogadores de times grandes para times pequenos
-                for (let i = 0; i < 10; i++) { // Limitar tentativas
-                    let moved = false;
-                    
-                    // Encontrar times grandes e pequenos
-                    const largeTeamIndex = teamSizes.indexOf(maxSize);
-                    const smallTeamIndex = teamSizes.indexOf(minSize);
-                    
-                    // Tentar mover um jogador do time grande para o time pequeno
-                    if (largeTeamIndex !== -1 && smallTeamIndex !== -1 && teams[largeTeamIndex].length > 0) {
-                        // Encontrar um jogador que não viole as regras de número
-                        for (let j = 0; j < teams[largeTeamIndex].length; j++) {
-                            const player = teams[largeTeamIndex][j];
-                            
-                            // Verificar se o jogador pode ser movido sem violar regras
-                            if (canMovePlayer(player, teams[largeTeamIndex], teams[smallTeamIndex])) {
-                                // Mover o jogador
-                                teams[smallTeamIndex].push(player);
-                                teams[largeTeamIndex].splice(j, 1);
-                                
-                                // Atualizar tamanhos
-                                teamSizes[largeTeamIndex]--;
-                                teamSizes[smallTeamIndex]++;
-                                
-                                moved = true;
-                                break;
-                            }
-                        }
+            while (maxIter-- > 0) {
+                const minSize = Math.min(...teamSizes);
+                const maxSize = Math.max(...teamSizes);
+                if (maxSize - minSize <= 1) break;
+                
+                const largeIdx = teamSizes.indexOf(maxSize);
+                const smallIdx = teamSizes.indexOf(minSize);
+                
+                let moved = false;
+                for (let j = 0; j < teams[largeIdx].length; j++) {
+                    const player = teams[largeIdx][j];
+                    if (canMovePlayer(player, teams[smallIdx])) {
+                        teams[smallIdx].push(player);
+                        teams[largeIdx].splice(j, 1);
+                        teamSizes[largeIdx]--;
+                        teamSizes[smallIdx]++;
+                        moved = true;
+                        break;
                     }
-                    
-                    // Se não moveu ninguém, sair do loop
-                    if (!moved) break;
-                    
-                    // Recalcular min e max
-                    const newMinSize = Math.min(...teamSizes);
-                    const newMaxSize = Math.max(...teamSizes);
-                    
-                    // Se já está balanceado o suficiente, sair
-                    if (newMaxSize - newMinSize <= 1) break;
                 }
+                
+                if (!moved) break;
             }
         }
-        
-        // Verificar se um jogador pode ser movido sem violar regras
-        function canMovePlayer(player, fromTeam, toTeam) {
-            // Se o jogador tem número, verificar se já tem jogador com mesmo número no time destino
-            if (player.number > 0) {
-                const sameNumberInDest = toTeam.filter(p => p.number === player.number).length;
-                if (sameNumberInDest > 0) {
-                    return false; // Não pode mover, já tem jogador com mesmo número
-                }
+
+        function canMovePlayer(player, toTeam) {
+            if (player.categoryType && player.category) {
+                const sameCat = toTeam.filter(p => 
+                    p.categoryType === player.categoryType && p.category === player.category
+                ).length;
+                if (sameCat > 0) return false;
             }
             return true;
         }
-        
-        // Exibir times na tela
+
         function displayTeams(teams, targetPlayersPerTeam) {
             teamsContainer.innerHTML = '';
             
-            // Calcular estatísticas de balanceamento
-            const teamSizes = teams.map(team => team.length);
+            const teamSizes = teams.map(t => t.length);
             const minSize = Math.min(...teamSizes);
             const maxSize = Math.max(...teamSizes);
             const isBalanced = (maxSize - minSize) <= 1;
@@ -1192,27 +1498,23 @@ Jogadores com o mesmo número serão colocados em times diferentes."></textarea>
                 teamElement.className = 'team';
                 teamElement.setAttribute('role', 'listitem');
                 
-                // Contar jogadores por número neste time
-                const numberCounts = { 1: 0, 2: 0, 3: 0 };
-                team.forEach(player => {
-                    if (player.number > 0) {
-                        numberCounts[player.number]++;
-                    }
-                });
-                
-                // Criar string com contagem de números
-                let numberInfo = '';
-                [1, 2, 3].forEach(num => {
-                    if (numberCounts[num] > 0) {
-                        numberInfo += `<span class="number-${num}" style="margin: 0 5px;">${numberCounts[num]} nº${num}</span>`;
-                    }
-                });
-                
-                teamElement.setAttribute('aria-label', `Time ${index + 1} com ${team.length} jogadores`);
-                
                 const teamColor = teamColors[index % teamColors.length];
                 
-                // Adicionar indicador de balanceamento
+                const catCounts = {};
+                team.forEach(p => {
+                    if (p.categoryType && p.category) {
+                        const key = p.categoryType + ':' + p.category;
+                        catCounts[key] = (catCounts[key] || 0) + 1;
+                    }
+                });
+                
+                let catInfo = '';
+                Object.entries(catCounts).forEach(([key, count]) => {
+                    const [catType, catValue] = key.split(':');
+                    const color = getCategoryColor(catType, catValue);
+                    catInfo += `<span style="display:inline-block; background:${color}; color:${getCategoryTextColor(catType, catValue)}; padding:2px 6px; border-radius:8px; font-size:0.75rem; margin:2px;">${catValue}×${count}</span>`;
+                });
+                
                 const balanceIndicator = isBalanced ? 
                     `<div class="team-balance-info"><i class="fas fa-balance-scale"></i> Balanceado</div>` :
                     `<div class="team-balance-info" style="background-color: #ffeaea; color: #d63031;"><i class="fas fa-exclamation-triangle"></i> Desbalanceado</div>`;
@@ -1220,18 +1522,25 @@ Jogadores com o mesmo número serão colocados em times diferentes."></textarea>
                 teamElement.innerHTML = `
                     <div class="team-header" style="background-color: ${teamColor}">
                         Time ${index + 1} (${team.length} jogador${team.length !== 1 ? 'es' : ''})
-                        ${numberInfo ? `<div style="font-size: 0.9rem; margin-top: 5px;">${numberInfo}</div>` : ''}
+                        ${catInfo ? `<div style="font-size: 0.8rem; margin-top: 5px;">${catInfo}</div>` : ''}
                         ${balanceIndicator}
                     </div>
                     <ul class="team-players" role="list">
                         ${team.length > 0 
-                            ? team.map((player, playerIndex) => `
-                                <li class="team-player ${player.number > 0 ? `player-number-${player.number}` : ''}" role="listitem">
+                            ? team.map((player, playerIndex) => {
+                                let catBadge = '';
+                                if (player.categoryType && player.category) {
+                                    const color = getCategoryColor(player.categoryType, player.category);
+                                    const textColor = getCategoryTextColor(player.categoryType, player.category);
+                                    catBadge = `<span class="player-category-tag" style="background-color: ${color}; color: ${textColor};">${player.category}</span>`;
+                                }
+                                return `
+                                <li class="team-player" role="listitem">
                                     <span class="player-number">${playerIndex + 1}</span>
                                     <span>${player.name}</span>
-                                    ${player.number > 0 ? `<span class="number-indicator number-${player.number}">${player.number}</span>` : ''}
-                                </li>
-                              `).join('')
+                                    ${catBadge}
+                                </li>`;
+                            }).join('')
                             : '<div class="empty-team" aria-live="polite">Sem jogadores neste time</div>'
                         }
                     </ul>
@@ -1240,36 +1549,16 @@ Jogadores com o mesmo número serão colocados em times diferentes."></textarea>
                 teamsContainer.appendChild(teamElement);
             });
             
-            // Adicionar informação sobre balanceamento geral
-            if (!isBalanced && forceEqualTeamsCheckbox.checked) {
-                const balanceNote = document.createElement('div');
-                balanceNote.className = 'number-distribution-info';
-                balanceNote.style.backgroundColor = '#ffeaea';
-                balanceNote.style.color = '#d63031';
-                balanceNote.innerHTML = `
-                    <i class="fas fa-exclamation-triangle"></i>
-                    <span>Times desbalanceados (${minSize}-${maxSize} jogadores). Tente ajustar as configurações ou desmarque "Forçar times com tamanhos iguais".</span>
-                `;
-                // Remover nota anterior se existir
-                const existingNote = document.querySelector('.number-distribution-info:last-of-type');
-                if (existingNote && existingNote !== numberDistributionInfo) {
-                    existingNote.remove();
-                }
-                teamsContainer.parentNode.insertBefore(balanceNote, teamsContainer.nextSibling);
-            }
-            
             teamsContainer.setAttribute('role', 'list');
             teamsContainer.setAttribute('aria-label', 'Times sorteados');
         }
-        
-        // Atualizar resumo dos resultados
+
         function updateResultsSummary(teams, targetPlayersPerTeam) {
             const totalPlayers = teams.reduce((sum, team) => sum + team.length, 0);
             const teamCount = teams.length;
-            const numberedCount = numberedPlayers[1].length + numberedPlayers[2].length + numberedPlayers[3].length;
+            const categorizedCount = categorizedPlayers.filter(p => p.categoryType).length;
             
-            // Calcular estatísticas de tamanho
-            const teamSizes = teams.map(team => team.length);
+            const teamSizes = teams.map(t => t.length);
             const minSize = Math.min(...teamSizes);
             const maxSize = Math.max(...teamSizes);
             
@@ -1281,183 +1570,132 @@ Jogadores com o mesmo número serão colocados em times diferentes."></textarea>
                 summaryText += ` (${minSize}-${maxSize} por time)`;
             }
             
-            if (numberedCount > 0) {
-                summaryText += ` - ${numberedCount} com número`;
-            }
-            
-            if (playersPerTeamSelect.value !== '0') {
-                summaryText += ` - Meta: ${targetPlayersPerTeam} por time`;
+            if (categorizedCount > 0) {
+                summaryText += ` - ${categorizedCount} categorizado${categorizedCount !== 1 ? 's' : ''}`;
             }
             
             resultsSummary.textContent = summaryText;
             resultsSummary.setAttribute('aria-live', 'polite');
         }
-        
-        // Atualizar informação sobre distribuição de números
-        function updateNumberDistributionInfo(teams) {
-            const numberedCount = numberedPlayers[1].length + numberedPlayers[2].length + numberedPlayers[3].length;
+
+        function updateDistributionInfo(teams) {
+            const categorized = categorizedPlayers.filter(p => p.categoryType);
             
-            if (numberedCount === 0) {
+            if (categorized.length === 0) {
                 numberDistributionInfo.style.display = 'none';
                 return;
             }
             
-            // Verificar se a distribuição foi bem sucedida
-            let distributionSuccessful = true;
-            let distributionDetails = [];
+            let details = [];
+            let allOk = true;
             
-            [1, 2, 3].forEach(number => {
-                if (numberedPlayers[number].length > 0) {
-                    // Verificar se jogadores com este número estão em times diferentes
-                    const teamsWithThisNumber = new Set();
-                    teams.forEach((team, teamIndex) => {
-                        team.forEach(player => {
-                            if (player.number === number) {
-                                teamsWithThisNumber.add(teamIndex);
-                            }
-                        });
+            const groupedCheck = new Map();
+            categorized.forEach(p => {
+                const key = p.categoryType + ':' + p.category;
+                if (!groupedCheck.has(key)) groupedCheck.set(key, []);
+                groupedCheck.get(key).push(p);
+            });
+            
+            groupedCheck.forEach((group, key) => {
+                const [catType, catValue] = key.split(':');
+                const teamsWithCat = new Set();
+                teams.forEach((team, ti) => {
+                    team.forEach(p => {
+                        if (p.categoryType === catType && p.category === catValue) {
+                            teamsWithCat.add(ti);
+                        }
                     });
-                    
-                    const uniqueTeams = teamsWithThisNumber.size;
-                    const totalPlayersWithNumber = numberedPlayers[number].length;
-                    
-                    if (uniqueTeams === Math.min(totalPlayersWithNumber, teams.length)) {
-                        distributionDetails.push(`Nº${number}: OK (${uniqueTeams} times)`);
-                    } else {
-                        distributionDetails.push(`Nº${number}: ${uniqueTeams}/${Math.min(totalPlayersWithNumber, teams.length)} times`);
-                        distributionSuccessful = false;
-                    }
+                });
+                
+                const uniqueTeams = teamsWithCat.size;
+                const expected = Math.min(group.length, teams.length);
+                
+                let label = catValue;
+                if (catType === 'positions') label = ABBREVIATIONS.positions[catValue]?.label || catValue;
+                if (catType === 'levels') label = ABBREVIATIONS.levels[catValue]?.label || catValue;
+                
+                if (uniqueTeams === expected) {
+                    details.push(`${label}: OK (${uniqueTeams} times)`);
+                } else {
+                    details.push(`${label}: ${uniqueTeams}/${expected} times`);
+                    allOk = false;
                 }
             });
             
-            let distributionText = `${numberedCount} jogador${numberedCount !== 1 ? 'es' : ''} com número${numberedCount !== 1 ? 's' : ''}: ${distributionDetails.join(', ')}`;
-            
-            if (!distributionSuccessful) {
-                distributionText += ' (alguns jogadores com mesmo número podem estar no mesmo time devido à quantidade de times)';
+            let text = `${categorized.length} jogador${categorized.length !== 1 ? 'es' : ''} categorizado${categorized.length !== 1 ? 's' : ''}: ${details.join(', ')}`;
+            if (!allOk) {
+                text += ' (algumas categorias repetidas no mesmo time devido à quantidade de times)';
             }
             
-            numberDistributionText.textContent = distributionText;
+            numberDistributionText.textContent = text;
             numberDistributionInfo.style.display = 'flex';
-            numberDistributionInfo.setAttribute('aria-live', 'polite');
         }
-        
-        // Atualizar timestamp
+
         function updateTimestamp() {
             const now = new Date();
-            const timeString = now.toLocaleTimeString('pt-BR', { 
-                hour: '2-digit', 
-                minute: '2-digit',
-                second: '2-digit'
-            });
+            const timeString = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
             const dateString = now.toLocaleDateString('pt-BR');
-            
             timestamp.textContent = `Último sorteio: ${dateString} às ${timeString}`;
-            timestamp.setAttribute('aria-live', 'polite');
         }
-        
-        // Mostrar alerta personalizado
+
         function showAlert(message) {
             const alertEl = document.createElement('div');
             alertEl.style.cssText = `
-                position: fixed;
-                top: 20px;
-                left: 50%;
-                transform: translateX(-50%);
-                background-color: #FF6B6B;
-                color: white;
-                padding: 16px 24px;
-                border-radius: 12px;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-                z-index: 1000;
-                max-width: 90%;
-                text-align: center;
-                font-weight: 600;
+                position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+                background-color: #FF6B6B; color: white; padding: 16px 24px;
+                border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 1000; max-width: 90%; text-align: center; font-weight: 600;
                 animation: fadeIn 0.3s ease;
             `;
-            
             const style = document.createElement('style');
-            style.textContent = `
-                @keyframes fadeIn {
-                    from { opacity: 0; transform: translateX(-50%) translateY(-10px); }
-                    to { opacity: 1; transform: translateX(-50%) translateY(0); }
-                }
-            `;
+            style.textContent = `@keyframes fadeIn { from { opacity: 0; transform: translateX(-50%) translateY(-10px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }`;
             document.head.appendChild(style);
-            
             alertEl.textContent = message;
             document.body.appendChild(alertEl);
-            
             setTimeout(() => {
                 alertEl.style.opacity = '0';
                 alertEl.style.transition = 'opacity 0.3s ease';
-                setTimeout(() => {
-                    document.body.removeChild(alertEl);
-                    document.head.removeChild(style);
-                }, 300);
+                setTimeout(() => { document.body.removeChild(alertEl); document.head.removeChild(style); }, 300);
             }, 3000);
         }
-        
-        // Limpar tudo
+
         function clearAll() {
-            if (players.length === 0 && playerInput.value.trim() === '') {
-                return;
-            }
-            
+            if (players.length === 0 && playerInput.value.trim() === '') return;
             if (confirm('Tem certeza que deseja remover todos os jogadores e limpar os times?')) {
                 players = [];
-                numberedPlayers = { 1: [], 2: [], 3: [] };
-                regularPlayers = [];
+                categorizedPlayers = [];
                 playerInput.value = '';
                 updatePlayersList();
-                
-                try {
-                    localStorage.removeItem('volleyballPlayers');
-                } catch (e) {
-                    console.log("Erro ao limpar localStorage:", e);
-                }
-                
+                updateCategorySummary();
+                try { localStorage.removeItem('volleyballPlayers'); } catch (e) {}
                 teamsContainer.innerHTML = '<div class="empty-team"><p>Os times sorteados aparecerão aqui.</p></div>';
                 resultsSummary.textContent = 'Adicione jogadores e clique em "Sortear Times" para ver os resultados aqui.';
                 timestamp.textContent = '';
                 numberDistributionInfo.style.display = 'none';
-                
-                setTimeout(() => {
-                    playerInput.focus();
-                }, 100);
+                setTimeout(() => playerInput.focus(), 100);
             }
         }
-        
-        // Detectar se é dispositivo iOS
+
         function isIOS() {
             return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
         }
-        
-        // Ajustes específicos para iOS após carregamento
+
         function applyIOSFixes() {
             if (isIOS()) {
                 const adjustTextareaHeight = () => {
                     playerInput.style.height = 'auto';
                     playerInput.style.height = (playerInput.scrollHeight + 10) + 'px';
                 };
-                
                 playerInput.addEventListener('input', adjustTextareaHeight);
-                
                 const footer = document.querySelector('footer');
-                if (footer) {
-                    footer.style.paddingBottom = 'calc(20px + env(safe-area-inset-bottom))';
-                }
+                if (footer) footer.style.paddingBottom = 'calc(20px + env(safe-area-inset-bottom))';
             }
         }
-        
-        // Inicializar a aplicação
+
         document.addEventListener('DOMContentLoaded', () => {
             init();
             setTimeout(applyIOSFixes, 100);
         });
-        
-        // **CORREÇÃO PRINCIPAL: Remover o evento de resize que estava causando o problema**
-        // O evento de resize não é mais necessário e estava causando sorteios indesejados
-        // durante o scroll no celular
     </script>
 </body>
 </html>
